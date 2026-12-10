@@ -1,0 +1,28 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+# Local database
+storage/finvista.db
+
+# User uploads and generated exports
+storage/uploads/*
+storage/exports/*
+
+# Keep empty storage directories
+!storage/uploads/.gitkeep
+!storage/exports/.gitkeep

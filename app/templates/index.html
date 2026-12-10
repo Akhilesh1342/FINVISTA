@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINVISTA | Offline Financial Intelligence</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div id="login-screen" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">F</div><div class="eyebrow">OFFLINE FINANCIAL INTELLIGENCE</div>
+    <h1>Welcome to <span>FINVISTA</span></h1><p class="muted">Secure local finance management workspace</p>
+    <form id="login-form"><label>Username</label><input name="username" autocomplete="username" required value="admin">
+    <label>Password</label><input name="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+    <button class="btn primary full">Sign in securely <span>→</span></button></form>
+    <div class="login-note"><span class="dot green"></span> Local server · No cloud connection</div>
+    <div class="login-help">First-run account: <b>admin</b> / <b>ChangeMe123!</b><br>Change this password immediately after signing in.</div>
+    <div id="login-error" class="error"></div>
+  </div>
+  <div class="login-side"><div class="side-content"><div class="eyebrow">FINANCIAL CONTROL. CLEAR VISIBILITY.</div><h2>Every record.<br>One trusted view.</h2><p>Bring bills, statements and financial records into a single, traceable workspace — designed to operate entirely within your local environment.</p><div class="side-stats"><div><b>100%</b><small>Local processing</small></div><div><b>RBAC</b><small>Role-based access</small></div><div><b>AI</b><small>Document assistant</small></div></div></div></div>
+</div>
+<div id="app" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark small">F</div><div><b>FINVISTA</b><small>FINANCE INTELLIGENCE</small></div><button id="sidebar-close" class="icon-btn mobile-only">×</button></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+    <button class="nav-item" data-page="documents"><span class="nav-icon">▤</span> Documents <span class="nav-count" id="doc-nav-count">0</span></button>
+    <button class="nav-item" data-page="bills"><span class="nav-icon">▧</span> Bills & approvals</button>
+    <button class="nav-item" data-page="analytics"><span class="nav-icon">◫</span> Analytics</button>
+    <button class="nav-item" data-page="assistant"><span class="nav-icon">✳</span> AI assistant <span class="ai-pill">AI</span></button>
+    <div class="nav-label admin-only">ADMINISTRATION</div>
+    <button class="nav-item admin-only" data-page="users"><span class="nav-icon">♙</span> User management</button>
+    <button class="nav-item admin-only" data-page="audit"><span class="nav-icon">◷</span> Audit trail</button>
+    <div class="sidebar-bottom"><div class="security-card"><div class="security-icon">⬡</div><div><b>Local environment</b><small><span class="dot green"></span> Offline mode active</small></div></div>
+    <div class="profile"><div class="avatar" id="user-avatar">A</div><div class="profile-text"><b id="user-name">Administrator</b><small id="user-role">Admin</small></div><button id="change-password" class="icon-btn" title="Change password">⚿</button><button id="logout" class="icon-btn" title="Sign out">↗</button></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="top-left"><button id="menu-toggle" class="icon-btn mobile-only">☰</button><div><div class="crumb">FINVISTA <span>/</span> <b id="crumb-current">Overview</b></div><div class="page-heading" id="page-heading">Financial overview</div></div></div>
+      <div class="top-actions"><div class="local-chip"><span class="dot green"></span> Local system</div><button id="theme-toggle" class="icon-btn" title="Toggle theme">☼</button><div class="top-avatar" id="top-avatar">A</div></div></header>
+    <div class="content">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">EXECUTIVE SUMMARY</div><h2>Good day, <span id="welcome-name">Administrator</span></h2><p class="muted">Here's what's happening across your financial records.</p></div><button class="btn primary" data-goto="documents">＋ Upload document</button></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><span>Total bill value</span><span class="kpi-icon blue">₹</span></div><div class="kpi-value" id="kpi-total">₹0</div><div class="kpi-foot">Across all recorded bills</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Bills received</span><span class="kpi-icon violet">▤</span></div><div class="kpi-value" id="kpi-bills">0</div><div class="kpi-foot">Records in the system</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Bills passed</span><span class="kpi-icon green">✓</span></div><div class="kpi-value" id="kpi-passed">0</div><div class="kpi-foot"><span class="dot green"></span> Approved / passed</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Pending bills</span><span class="kpi-icon amber">◷</span></div><div class="kpi-value" id="kpi-pending">0</div><div class="kpi-foot">Awaiting verification</div></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="panel chart-panel"><div class="panel-head"><div><h3>Financial activity</h3><p>Monthly bill value over time</p></div><span class="panel-tag">MONTHLY</span></div><div class="chart-area"><canvas id="monthly-chart"></canvas><div id="monthly-empty" class="empty-chart hidden">Upload documents to build your financial trend.</div></div></div>
+          <div class="panel chart-panel"><div class="panel-head"><div><h3>Bill status</h3><p>Approval distribution</p></div></div><div class="donut-wrap"><canvas id="status-chart"></canvas><div class="donut-center"><b id="status-total">0</b><small>Total bills</small></div></div><div class="legend" id="status-legend"></div></div>
+          <div class="panel chart-panel"><div class="panel-head"><div><h3>Department expenditure</h3><p>Highest recorded values</p></div></div><div id="dept-chart" class="bar-list"></div></div>
+          <div class="panel recent-panel"><div class="panel-head"><div><h3>Recent bill activity</h3><p>Latest financial records</p></div><button class="text-btn" data-goto="bills">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Bill / Supplier</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recent-table"></tbody></table></div></div>
+        </div>
+      </section>
+      <section class="page" id="page-documents">
+        <div class="section-intro"><div><div class="eyebrow">DOCUMENT CENTRE</div><h2>Documents</h2><p class="muted">Upload, extract and verify financial information from local files.</p></div></div>
+        <div class="upload-layout"><div class="panel upload-panel"><div class="upload-icon">⇧</div><h3>Import financial documents</h3><p>Drag files here or browse from this computer</p><div class="file-types">PDF · XLSX · CSV · DOCX · JPG · PNG</div><input type="file" id="file-input" multiple accept=".pdf,.xlsx,.xlsm,.csv,.docx,.png,.jpg,.jpeg,.tif,.tiff" hidden><button class="btn primary" id="browse-files">Browse files</button><small>Maximum file size: 25 MB per file</small><div id="upload-progress"></div></div>
+        <div class="panel tips-panel"><div class="tips-icon">✳</div><h3>Extraction workflow</h3><ol><li><b>Upload</b><span>Choose a PDF, spreadsheet or scanned image.</span></li><li><b>Extract</b><span>Text and tabular values are processed locally.</span></li><li><b>Verify</b><span>Review candidate bills before approval.</span></li><li><b>Analyse</b><span>Verified records feed the dashboard and assistant.</span></li></ol><div class="notice">OCR for scanned PDFs and images requires the Tesseract engine installed on this computer.</div></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Uploaded documents</h3><p>Local document repository</p></div><span class="panel-tag" id="doc-count">0 FILES</span></div><div class="table-wrap"><table><thead><tr><th>Document</th><th>Uploaded by</th><th>Uploaded</th><th>Extracted bills</th><th>Status</th><th></th></tr></thead><tbody id="documents-table"></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-bills">
+        <div class="section-intro"><div><div class="eyebrow">FINANCIAL RECORDS</div><h2>Bills & approvals</h2><p class="muted">Review extracted bill records and maintain their approval status.</p></div><button class="btn secondary" id="export-bills">↓ Export CSV</button></div>
+        <div class="panel"><div class="toolbar"><input id="bill-search" class="search-input" placeholder="Search bill number, supplier or department…"><select id="bill-status" class="select"><option value="">All statuses</option><option>Pending</option><option>Passed</option><option>Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>Bill number</th><th>Supplier</th><th>Department</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="bills-table"></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-analytics">
+        <div class="section-intro"><div><div class="eyebrow">INSIGHTS & TRENDS</div><h2>Financial analytics</h2><p class="muted">Explore the distribution and movement of recorded bill values.</p></div></div>
+        <div class="kpi-grid compact"><div class="kpi-card"><span class="muted">Passed value</span><div class="kpi-value" id="ana-passed">₹0</div></div><div class="kpi-card"><span class="muted">Pending value</span><div class="kpi-value" id="ana-pending">₹0</div></div><div class="kpi-card"><span class="muted">Rejected bills</span><div class="kpi-value" id="ana-rejected">0</div></div></div>
+        <div class="analytics-grid"><div class="panel"><div class="panel-head"><div><h3>Monthly financial trend</h3><p>Recorded bill values by month</p></div></div><div class="chart-area tall"><canvas id="monthly-chart-large"></canvas></div></div><div class="panel"><div class="panel-head"><div><h3>Department comparison</h3><p>Total amount by department</p></div></div><div id="dept-chart-large" class="bar-list"></div></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Data interpretation</h3><p>Automated observations from recorded data</p></div></div><div id="insight-cards" class="insight-grid"></div></div>
+      </section>
+      <section class="page" id="page-assistant">
+        <div class="section-intro"><div><div class="eyebrow">FINVISTA INTELLIGENCE</div><h2>Financial assistant</h2><p class="muted">Ask questions about records stored in this local system.</p></div><span class="ai-status"><span class="dot green"></span> Local knowledge mode</span></div>
+        <div class="chat-layout"><div class="chat-main panel"><div class="chat-head"><div class="bot-avatar">✳</div><div><b>FINVISTA Assistant</b><small>Answers from local financial records · No cloud API</small></div><button class="icon-btn" id="clear-chat">↺</button></div><div id="chat-messages" class="chat-messages"><div class="chat-message bot"><div class="message-avatar">✳</div><div class="bubble"><b>Hello! I'm your FINVISTA assistant.</b><p>I can help you explore the bills and documents available in this system. Ask me about pending bills, passed amounts, suppliers, departments or a specific bill number.</p><span class="message-time">LOCAL ASSISTANT</span></div></div></div><div class="suggestions"><button data-prompt="How many bills are pending and what is their total amount?">Pending bills</button><button data-prompt="Show the passed bills and total passed value">Passed bills</button><button data-prompt="Which department has the highest expenditure?">Top department</button><button data-prompt="What is the total recorded bill value?">Total bill value</button></div><form id="chat-form" class="chat-input-row"><input id="chat-input" placeholder="Ask a question about your financial records…" autocomplete="off"><button class="send-btn">↑</button></form><div class="chat-disclaimer">AI responses are decision-support only. Verify figures against original documents before official use.</div></div><div class="chat-aside panel"><h3>What you can ask</h3><div class="ask-example"><b>Bill tracking</b><p>Find a bill by number, supplier or status.</p></div><div class="ask-example"><b>Financial summaries</b><p>Ask for totals, pending values and passed values.</p></div><div class="ask-example"><b>Department analysis</b><p>Compare recorded expenditure across departments.</p></div><div class="ask-example"><b>Document lookup</b><p>Search extracted document text and review source records.</p></div><div class="notice">For natural-language document reasoning, an approved local Ollama model can be enabled. The built-in assistant works without it.</div></div></div>
+      </section>
+      <section class="page" id="page-users">
+        <div class="section-intro"><div><div class="eyebrow">ACCESS CONTROL</div><h2>User management</h2><p class="muted">Create accounts and assign role-based permissions.</p></div><button class="btn primary" id="add-user">＋ Add user</button></div>
+        <div class="role-grid"><div class="role-card"><b>Administrator</b><p>Manage users, view audit logs, upload and approve bills.</p></div><div class="role-card"><b>Finance Officer</b><p>Upload documents, verify records, update bill status and export.</p></div><div class="role-card"><b>Viewer</b><p>View dashboards, documents and financial records; no modifications.</p></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>System users</h3><p>Accounts registered in this installation</p></div></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="users-table"></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-audit">
+        <div class="section-intro"><div><div class="eyebrow">SYSTEM ACCOUNTABILITY</div><h2>Audit trail</h2><p class="muted">Review sign-ins, uploads, financial updates and assistant activity.</p></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody id="audit-table"></tbody></table></div></div>
+      </section>
+    </div>
+    <footer class="footer"><span>FINVISTA · Offline Financial Intelligence</span><span>Local deployment · <span id="clock"></span></span></footer>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modal-title">Details</h3><button class="icon-btn" id="modal-close">×</button></div><div id="modal-body"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/static/js/app.js"></script>
+</body></html>
